@@ -1,0 +1,36 @@
+Random DNA sequence: 3,000 bp (seed 1, GC 50.2%)
+Transposon model   : 5'-[IR]--interior (>= 10 bp)--[reverse complement of IR]-3'
+Positions are 1-based and inclusive; Spacing = distance between the two IRs.
+
+INSERTED TRANSPOSONS
+Name    Start    End  Length   Left IR      Right IR      IR  Spacing   Relation                    Case
+--------------------------------------------------------------------------------------------------------
+T1         79    338     260   79-95        322-338       17      226   separate                    normal
+T2        364    616     253   364-387      593-616       24      205   separate                    normal
+T3        771  1,068     298   771-786      1,053-1,068   16      266   contains T4                 nested
+T4        812    985     174   812-830      967-985       19      136   nested in T3                nested
+T5      1,896  2,132     237   1,896-1,917  2,111-2,132   22      193   overlaps T6 by 157 bp       overlapping
+T6      1,976  2,193     218   1,976-2,000  2,169-2,193   25      168   overlaps T5 by 157 bp       overlapping
+
+Inverted repeats (the right IR is the reverse complement of the left one):
+  T1   5'-TGGAAACCTGTTAATCC-3'  ...  5'-GGATTAACAGGTTTCCA-3'
+  T2   5'-TTTATCTCGAGGCGGTCTGGCGAG-3'  ...  5'-CTCGCCAGACCGCCTCGAGATAAA-3'
+  T3   5'-GTGGCGGGCGTTTCTA-3'  ...  5'-TAGAAACGCCCGCCAC-3'
+  T4   5'-ACGAGATAGCAGCGTCAAG-3'  ...  5'-CTTGACGCTGCTATCTCGT-3'
+  T5   5'-ATACGCTGCAATTATGTACGTT-3'  ...  5'-AACGTACATAATTGCAGCGTAT-3'
+  T6   5'-CAGTCCTATTCGAGAGACGTTGAGA-3'  ...  5'-TCTCAACGTCTCTCGAATAGGACTG-3'
+
+FOUND BY SEARCHING THE SEQUENCE FOR INVERTED REPEATS (>= 15 bp, >= 10 bp apart)
+Name    Start    End  Length   Left IR      Right IR      IR  Spacing   Relation                    Case (if inserted)
+----------------------------------------------------------------------------------------------------------------------
+T1         79    338     260   79-95        322-338       17      226   separate                    normal
+T2        364    616     253   364-387      593-616       24      205   separate                    normal
+T3        771  1,068     298   771-786      1,053-1,068   16      266   contains T4                 nested
+T4        812    985     174   812-830      967-985       19      136   nested in T3                nested
+T5      1,896  2,132     237   1,896-1,917  2,111-2,132   22      193   overlaps T6 by 157 bp       overlapping
+T6      1,976  2,193     218   1,976-2,000  2,169-2,193   25      168   overlaps T5 by 157 bp       overlapping
+
+Result: all 6 inserted transposons were found at their exact positions, and no other inverted repeats.
+
+Sequence saved to transposons.fasta
+Map saved to transposons_map.png
